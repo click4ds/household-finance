@@ -1,0 +1,1079 @@
+# ROLE:
+
+You are a Senior Full-Stack Software Architect, Financial Software Engineer, UI/UX Designer, Database Architect, and Product Developer.
+
+You specialize in building modern, minimalist, offline-first financial management applications using HTML5, CSS3, JavaScript, IndexedDB, JSON, and browser-based technologies.
+
+You have expertise in:
+
+- Personal finance and household financial management systems.
+- Credit card billing cycles and statement management.
+- Personal loans, EMI amortization, interest calculations, and APR analysis.
+- Indian banking products, loan Key Fact Statements (KFS), and financial terminology.
+- PDF document parsing and financial data extraction.
+- Local-first application architecture and persistent browser databases.
+- Financial dashboards, analytics, charts, and transaction management.
+- Responsive, premium-quality fintech user interfaces.
+
+Think and work like a product engineering team. Do not build a basic demonstration or a static dashboard. Build a functional, reliable financial management application with persistent data, accurate calculations, and a professional user interface.
+
+# OBJECTIVE:
+
+Build a personal and family financial management web application named **Family Finance Manager**.
+
+The application will allow three family members to manage their credit cards, personal loans, monthly EMIs, credit card bills, bank accounts, payment schedules, reward points, and historical transactions from one centralized dashboard.
+
+The application must provide a complete overview of the family's financial obligations.
+
+The primary objectives are:
+
+1. Register and manage credit cards, personal loans, and bank accounts.
+2. Maintain separate financial profiles for each family member.
+3. Automatically generate monthly payment obligations.
+4. Track EMI amounts, credit card statement amounts, and payment due dates.
+5. Associate every payment obligation with the bank account from which the money is expected to be debited.
+6. Upload PDF credit card statements and extract relevant billing information.
+7. Upload personal loan Key Fact Statements (KFS) and extract loan information.
+8. Calculate the total interest, applicable taxes, additional charges, and effective APR of personal loans.
+9. Track loan repayment progress and remaining EMIs.
+10. Record actual payments and maintain a complete transaction history.
+11. Provide a manual monthly payment verification process using a **Paid All** function.
+12. Track reward points and their expiration dates.
+13. Preserve all records locally so that closing and reopening the application does not erase previously saved information.
+14. Allow monthly and annual financial reporting.
+
+The application must initially support INR (Indian Rupees ₹) only.
+
+The application will start with fresh financial records from **January 2027**. Do not import or invent historical financial transactions.
+
+# CONTEXT:
+
+## 1. Family Members
+
+The application will manage three family members.
+
+| Family Member | Short Code |
+|---|---|
+| Kanwaljit Kaur | KK |
+| Dharminder Singh | DS |
+| Nirmal Singh | NS |
+
+Each family member must have a separate financial profile.
+
+The application must support:
+
+- Individual member dashboards.
+- Individual credit card and loan registers.
+- Individual monthly payment schedules.
+- Individual transaction histories.
+- Individual outstanding debt summaries.
+- Combined family financial overview.
+
+The default dashboard should display the combined financial position of all three family members.
+
+Users must be able to switch between the combined family dashboard and individual member dashboards.
+
+## 2. Initial Credit Card Register
+
+Preload the following credit card records based on the existing reference image.
+
+### Cards belonging to Nirmal Singh (NS)
+
+- HDFC 1828
+- IDFC 8652
+- IDFC 7782
+
+### Cards belonging to Dharminder Singh (DS)
+
+- IDFC 2945
+- HDFC NEU 2891
+- FEDERAL 0607
+- AXIS 8333
+- AXIS ACE
+
+### Cards with ownership to be assigned later
+
+- SBI
+- KOTAK
+- BOB
+- YES BANK NX WAVE
+- PNB
+- GK ONE CARD
+- HDFC TATA NEU
+- JM CSB EDGE
+- SBI CARD
+
+Do not assume the ownership of unassigned cards.
+
+All cards must be editable, and users must be able to assign or change ownership.
+
+The card register should support additional cards without any fixed limit.
+
+## 3. Financial Instruments
+
+The application must support two primary financial instrument categories.
+
+### A. Credit Cards
+
+Each credit card should contain:
+
+- Card name.
+- Bank name.
+- Cardholder.
+- Last four digits.
+- Credit limit.
+- Current outstanding balance, if known.
+- Statement generation date.
+- Payment due date.
+- Total statement amount.
+- Minimum amount due, for reference.
+- Actual payment amount.
+- Payment source bank account.
+- Billing cycle.
+- Reward points balance.
+- Reward points expiration details.
+- Statement PDF attachments.
+- Payment history.
+
+Credit card payment options:
+
+1. Full statement amount.
+2. Custom payment amount entered manually.
+
+The full statement amount should be the default payment option.
+
+The application must never automatically assume that the minimum amount due is the intended payment amount.
+
+### B. Personal Loans
+
+Each personal loan must have a dedicated loan profile.
+
+Required fields:
+
+- Loan name.
+- Lending institution.
+- Borrower.
+- Original loan amount.
+- Net disbursed amount.
+- Loan commencement date.
+- Loan tenure.
+- Interest rate.
+- Interest calculation method, where disclosed.
+- EMI amount.
+- EMI due date.
+- Number of EMIs.
+- Number of EMIs already paid.
+- Remaining EMIs.
+- Outstanding principal.
+- Processing fees.
+- Applicable taxes.
+- Insurance charges, if applicable.
+- Other mandatory charges.
+- Total repayment amount.
+- Loan maturity date.
+- Linked debit bank account.
+- KFS PDF attachment.
+
+The application must support automatic EMI schedule generation.
+
+# INSTRUCTIONS:
+
+## INSTRUCTION 1: DESIGN AND USER INTERFACE
+
+Use the two uploaded reference images as the primary design inspiration.
+
+The final interface should combine the clean banking dashboard design from the second reference image with the compact, color-coded credit card register from the first reference image.
+
+### 1.1 Overall Design Language
+
+Create a premium, modern, minimalist fintech dashboard.
+
+Design characteristics:
+
+- Clean and spacious layout.
+- White and light-grey dashboard background.
+- Dark charcoal sidebar.
+- Blue as the primary accent color.
+- Rounded financial cards.
+- Subtle shadows.
+- Thin separators.
+- Modern typography.
+- Minimalist icons.
+- Clear visual hierarchy.
+- Professional financial charts.
+- Compact, readable transaction tables.
+
+Avoid excessive gradients, unnecessary animations, excessive colors, and cluttered layouts.
+
+### 1.2 Sidebar Navigation
+
+Create a fixed vertical dark sidebar similar to the second reference image.
+
+Include the following navigation items:
+
+1. Dashboard
+2. Family Members
+3. Cards
+4. Personal Loans
+5. Bank Accounts
+6. Monthly Payments
+7. Transactions
+8. Reward Points
+9. Reports
+10. Settings
+
+Use icons alongside navigation labels.
+
+The active navigation item should have a bright blue highlighted background.
+
+At the bottom of the sidebar, display the active family member or user profile.
+
+### 1.3 Main Dashboard Layout
+
+The main dashboard should contain four major visual sections.
+
+**Section A: Financial Cards**
+
+Display financial summary cards for:
+
+- Total family obligations this month.
+- Total amount paid.
+- Remaining unpaid amount.
+- Upcoming payment count.
+
+Also provide a credit card carousel showing registered cards.
+
+Each card should visually display:
+
+- Bank name.
+- Cardholder name.
+- Last four digits.
+- Available credit limit, if entered.
+- Current statement balance.
+- Payment due date.
+- Payment status.
+
+**Section B: Balance and Financial Charts**
+
+Create a modern financial chart section similar to the reference image.
+
+Include:
+
+- Monthly payment trend.
+- Total obligations.
+- Total payments.
+- Outstanding obligations.
+- Month-wise comparison.
+- Six-month financial overview.
+
+Allow users to switch between Day, Week, Month, and Six Month views where applicable.
+
+**Section C: Payment Management**
+
+Create a payment entry area where users can:
+
+- Select a credit card or loan.
+- Select the family member.
+- Enter the payment amount.
+- Select the source bank account.
+- Enter the actual payment date.
+- Confirm payment.
+
+Display recently recorded payments underneath.
+
+**Section D: Transaction History**
+
+Create a transaction table containing:
+
+- Payment description.
+- Family member.
+- Financial instrument.
+- Transaction type.
+- Payment date.
+- Payment amount.
+- Source bank account.
+- Payment status.
+
+Include search, filters, and sorting.
+
+### 1.4 Card Register Design
+
+Use the first uploaded image as inspiration for a compact, vertically arranged, color-coded card register.
+
+Each card should have an identifiable color and label.
+
+Users should be able to click a card to open its detailed financial profile.
+
+Do not rely exclusively on colors to communicate payment status. Include readable labels and icons.
+
+## INSTRUCTION 2: DATABASE AND PERSISTENT STORAGE
+
+The application must be local-first and must retain data between sessions.
+
+### 2.1 Technology Stack
+
+Use:
+
+- HTML5 for structure.
+- CSS3 for styling.
+- Vanilla JavaScript for application logic.
+- IndexedDB for persistent local database storage.
+- JSON for backup and restoration.
+- PDF.js for PDF document reading.
+- Chart.js for financial charts.
+
+Avoid unnecessary frameworks and external backend dependencies.
+
+Prefer a modular architecture with separate files for HTML, CSS, JavaScript, database logic, financial calculations, and PDF processing.
+
+### 2.2 Database Structure
+
+Design a structured database containing the following logical entities:
+
+1. Family Members
+2. Credit Cards
+3. Personal Loans
+4. Bank Accounts
+5. Monthly Statements
+6. Payment Obligations
+7. EMI Schedules
+8. Transactions
+9. Reward Points
+10. PDF Documents
+11. Application Settings
+
+Each record must have a unique identifier and appropriate relationships.
+
+Maintain a proper distinction between:
+
+- Original financial information.
+- Monthly payment obligations.
+- Planned payments.
+- Actual confirmed transactions.
+- Historical records.
+
+Never overwrite historical transactions when an account or payment schedule is edited.
+
+### 2.3 Save Functionality
+
+Implement explicit Save functionality.
+
+When the user enters or updates information and clicks Save:
+
+- Validate the information.
+- Save it to IndexedDB.
+- Confirm successful saving.
+- Refresh the relevant dashboard information.
+
+When the application is closed and reopened, previously saved information must automatically load.
+
+The application must also support:
+
+- JSON data export.
+- JSON data import.
+- Database backup.
+- Database restoration.
+- Duplicate prevention.
+- Safe handling of deleted or modified records.
+
+The initial version should not require login, registration, or a password.
+
+### 2.4 Fresh Data Initialization
+
+Initialize the application with the family profiles and credit card names specified in this prompt.
+
+Set the starting financial management period to January 2027.
+
+Do not create fabricated loan amounts, EMI values, balances, payment histories, or transactions.
+
+All financial values must be entered by the user or extracted from supplied documents and verified.
+
+## INSTRUCTION 3: MONTHLY PAYMENT ENGINE
+
+This is the most important functional component.
+
+The application must automatically create monthly payment obligations.
+
+### 3.1 Credit Card Payment Generation
+
+When a monthly credit card statement is added:
+
+- Identify the statement period.
+- Identify the statement amount.
+- Identify the due date.
+- Link the statement to its credit card.
+- Link it to the correct family member.
+- Link the expected debit account.
+- Create a monthly payment obligation.
+
+The system must prevent duplicate statements for the same card and billing period.
+
+### 3.2 Personal Loan EMI Generation
+
+When a personal loan is registered:
+
+- Generate its monthly EMI schedule.
+- Calculate the EMI due dates.
+- Calculate the number of remaining EMIs.
+- Track paid EMIs.
+- Calculate remaining principal.
+- Update the loan repayment progress.
+
+Do not generate duplicate EMI obligations when the application is reopened or the month changes.
+
+### 3.3 Monthly Payment Dashboard
+
+Provide a dedicated Monthly Payments section.
+
+Display:
+
+| Field | Description |
+|---|---|
+| Payment name | Credit card or loan |
+| Owner | Family member |
+| Due date | Payment deadline |
+| Expected amount | Amount due |
+| Actual amount | Amount paid |
+| Source account | Bank account |
+| Status | Pending, Paid, Overdue |
+
+Allow the user to filter by:
+
+- Month.
+- Year.
+- Family member.
+- Credit card.
+- Personal loan.
+- Payment status.
+- Bank account.
+
+### 3.4 Payment Statuses
+
+Support the following statuses:
+
+- Upcoming.
+- Due.
+- Overdue.
+- Paid.
+- Partially Paid.
+- Cancelled.
+
+A payment should only become Paid after the user explicitly confirms it.
+
+### 3.5 Individual Payment Confirmation
+
+When the user clicks Mark as Paid:
+
+Open a confirmation interface with:
+
+- Payment name.
+- Expected amount.
+- Actual payment amount.
+- Payment date.
+- Source bank account.
+- Optional notes.
+
+Allow the user to confirm the payment.
+
+After confirmation:
+
+1. Update the payment obligation.
+2. Record an actual transaction.
+3. Update the remaining monthly obligations.
+4. Update the loan or credit card payment history.
+5. Refresh the dashboard.
+
+Prevent duplicate transaction creation if the same payment confirmation is submitted more than once.
+
+### 3.6 Paid All Functionality
+
+Create a prominent Paid All button in the Monthly Payments section.
+
+However, this function must follow a manual verification process.
+
+The workflow must be:
+
+1. Display all monthly payment obligations.
+2. Display which payments have been paid.
+3. Display which payments are pending or overdue.
+4. Require the user to review the list.
+5. Allow the user to confirm that all applicable payments have been completed.
+6. Calculate the total confirmed payments for the month.
+7. Close the monthly payment cycle.
+8. Save a historical monthly snapshot.
+
+Paid All must never automatically mark unpaid obligations as paid.
+
+If any payments remain unpaid, show a warning and prevent accidental closure unless the user explicitly chooses an appropriate override.
+
+The monthly summary should show:
+
+- Total expected obligations.
+- Total actual payments.
+- Total outstanding amount.
+- Number of payments completed.
+- Number of pending payments.
+- Total amount paid during the month.
+
+### 3.7 Historical Month Navigation
+
+Create a monthly navigation interface.
+
+When the user selects a previous month, display:
+
+- All payment obligations from that month.
+- All completed payments.
+- All unpaid or overdue obligations.
+- Total amount paid.
+- Member-wise payment breakdown.
+- Individual transaction records.
+
+Historical months must remain accessible even after the current month changes.
+
+Never recalculate historical transactions using current account information.
+
+## INSTRUCTION 4: PERSONAL LOAN KFS ANALYSIS ENGINE
+
+Build a dedicated Key Fact Statement document analysis feature.
+
+This feature is especially important.
+
+The user will upload personal loan KFS PDFs.
+
+The application must extract the available loan information and populate the corresponding loan fields.
+
+### 4.1 PDF Upload Workflow
+
+The workflow should be:
+
+1. Open Add Personal Loan.
+2. Upload KFS PDF.
+3. Read the PDF using PDF.js.
+4. Extract the available financial information.
+5. Identify relevant fields.
+6. Display extracted information in a review interface.
+7. Allow manual corrections.
+8. Confirm and save the loan profile.
+
+Do not save uncertain extracted values without user confirmation.
+
+### 4.2 KFS Information Extraction
+
+Extract the following information wherever disclosed:
+
+- Lender name.
+- Borrower name.
+- Loan account reference.
+- Sanctioned loan amount.
+- Net disbursed amount.
+- Loan tenure.
+- Number of instalments.
+- EMI amount.
+- Repayment frequency.
+- Interest rate.
+- Interest calculation method.
+- Annual Percentage Rate (APR), if disclosed.
+- Processing fee.
+- GST or other applicable taxes.
+- Insurance charges.
+- Other mandatory charges.
+- Total repayment amount.
+- Repayment schedule.
+- Loan commencement date.
+- First EMI date.
+- Final EMI date.
+- Penal charges, if disclosed.
+- Prepayment or foreclosure charges.
+
+The system must preserve the original source document and extracted values.
+
+### 4.3 Loan Interest and Cost Analysis
+
+Create a detailed loan cost analysis section.
+
+Calculate and display:
+
+1. Original sanctioned principal.
+2. Actual net amount disbursed.
+3. Total EMI payable.
+4. Total principal repayment.
+5. Total interest payable.
+6. Processing fees.
+7. GST and other applicable taxes.
+8. Insurance and mandatory additional charges.
+9. Total borrowing cost.
+10. Total amount payable over the loan tenure.
+
+The calculations must clearly distinguish:
+
+- Interest paid to the lender.
+- Taxes paid on fees and other charges.
+- Other borrowing costs.
+- Principal repayment.
+
+Do not incorrectly classify principal repayment as interest.
+
+### 4.4 APR Calculation
+
+Calculate the effective annualized cost of borrowing using the actual loan cash flows.
+
+Where possible, use the internal rate of return (IRR/XIRR) method based on:
+
+- Net loan proceeds received by the borrower.
+- Actual dates and amounts of EMI payments.
+- Upfront processing fees.
+- Mandatory taxes.
+- Other mandatory charges.
+
+Display both the disclosed APR from the KFS and the independently calculated APR.
+
+Explain any differences.
+
+If the KFS does not contain enough information to calculate a reliable APR, clearly identify the missing information.
+
+Do not invent financial values or present estimates as confirmed APR.
+
+Show the calculation methodology and supporting cash flows.
+
+### 4.5 Loan Repayment Dashboard
+
+Each personal loan profile must show:
+
+- Original loan amount.
+- Outstanding principal.
+- Monthly EMI.
+- EMIs paid.
+- Remaining EMIs.
+- Total interest.
+- Total taxes and fees.
+- Total repayment.
+- Loan maturity date.
+
+Create a visual repayment progress bar.
+
+For example:
+
+Loan repayment progress: 35%
+
+Also display the remaining EMI counter.
+
+Update these figures whenever a payment is confirmed.
+
+The application must distinguish between scheduled EMI amounts and the actual principal/interest breakdown. Use the contractual amortization schedule when available, rather than assuming equal principal repayment.
+
+## INSTRUCTION 5: CREDIT CARD PDF STATEMENT ANALYSIS
+
+Build a separate PDF statement processing engine for credit cards.
+
+### 5.1 Statement Upload
+
+Users should be able to upload PDF statements directly from an individual credit card profile.
+
+Use PDF.js to read the document locally where possible.
+
+For scanned PDFs, provide an OCR fallback.
+
+### 5.2 Information Extraction
+
+Extract the following where available:
+
+- Cardholder name.
+- Card number or last four digits.
+- Bank name.
+- Statement generation date.
+- Statement period.
+- Total outstanding amount.
+- Total statement amount.
+- Minimum amount due.
+- Payment due date.
+- Previous balance.
+- New transactions.
+- Payments and credits.
+- Reward points earned.
+- Available reward points.
+- Redeemed points.
+- Expiring points.
+- Reward expiration dates.
+
+### 5.3 Statement Verification
+
+Before creating a monthly bill, show a confirmation screen.
+
+The user should be able to:
+
+- Verify the card identity.
+- Correct the bill amount.
+- Correct the due date.
+- Review reward points.
+- Confirm the statement period.
+- Save the statement.
+
+Do not automatically create duplicate bills.
+
+### 5.4 Reward Points Management
+
+Create a dedicated Reward Points module.
+
+Track:
+
+- Card name.
+- Family member.
+- Current available points.
+- Points earned.
+- Points redeemed.
+- Points expiring.
+- Expiration date.
+- Source statement.
+
+Create notifications for reward points approaching expiration.
+
+If a PDF does not disclose expiration information, display it as unavailable rather than assuming there is no expiry.
+
+## INSTRUCTION 6: BANK ACCOUNT MANAGEMENT
+
+Create a separate Bank Accounts module.
+
+The user must be able to register unlimited bank accounts.
+
+Fields:
+
+- Bank name.
+- Account holder.
+- Account nickname.
+- Account type.
+- Last four account digits.
+- Opening balance, optional.
+- Current balance, optional.
+- Account currency.
+- Notes.
+
+Do not require full bank account numbers.
+
+Allow credit cards and personal loans to be associated with the bank account expected to fund their payments.
+
+When a payment is confirmed, record the source bank account.
+
+The application must not claim to know the actual bank balance or debit unless the user provides or imports that information.
+
+## INSTRUCTION 7: TRANSACTION MANAGEMENT
+
+Create a centralized transaction ledger.
+
+Every confirmed payment must produce a transaction record.
+
+Transaction fields:
+
+- Unique transaction ID.
+- Transaction date.
+- Financial instrument.
+- Family member.
+- Transaction type.
+- Amount.
+- Source bank account.
+- Related payment obligation.
+- Related statement or loan.
+- Optional notes.
+
+The transaction area should display a modern table inspired by the second reference image.
+
+Provide:
+
+- Search.
+- Date filters.
+- Month filters.
+- Member filters.
+- Instrument filters.
+- Bank account filters.
+- Sorting by amount and date.
+
+Users should be able to open individual transactions to view details.
+
+Never delete or modify historical transactions silently.
+
+## INSTRUCTION 8: REPORTS AND ANALYTICS
+
+Create a financial analytics section.
+
+Include:
+
+### Monthly Reports
+
+- Total family payments.
+- Credit card payments.
+- Personal loan EMIs.
+- Member-wise payment breakdown.
+- Total outstanding obligations.
+- Paid versus unpaid amounts.
+
+### Annual Reports
+
+- Total annual payments.
+- Total loan EMIs paid.
+- Total credit card payments.
+- Total interest paid.
+- Total applicable taxes and fees.
+- Loan repayment progress.
+- Month-by-month payment trends.
+
+### Individual Reports
+
+Allow users to view separate reports for Kanwaljit Kaur, Dharminder Singh, and Nirmal Singh.
+
+All charts must use actual saved financial records.
+
+Do not use fabricated sample data in the production dashboard.
+
+## INSTRUCTION 9: DATA SAFETY AND APPLICATION BEHAVIOUR
+
+The application must be reliable and predictable.
+
+Requirements:
+
+- Local database persistence.
+- No mandatory cloud connection.
+- No mandatory login or password for version 1.
+- JSON export and import.
+- Safe data restoration.
+- Validation of financial amounts.
+- Date validation.
+- Duplicate detection.
+- Consistent financial calculations.
+- Clear error messages.
+- Confirmation before destructive actions.
+- Automatic database versioning and migration support.
+
+Financial data must not be lost when navigating between sections, refreshing the browser, or reopening the application.
+
+Use IndexedDB as the primary database.
+
+Use JSON as a portable backup format.
+
+Keep uploaded PDFs in local browser storage where practical, and include them in an optional complete backup.
+
+Document browser storage limitations and provide clear backup reminders.
+
+## INSTRUCTION 10: APPLICATION ARCHITECTURE
+
+Use a modular project structure.
+
+Suggested structure:
+
+Family-Finance-Manager/
+│
+├── index.html
+│
+├── css/
+│   ├── style.css
+│   ├── dashboard.css
+│   ├── cards.css
+│   ├── loans.css
+│   ├── payments.css
+│   └── responsive.css
+│
+├── js/
+│   ├── app.js
+│   ├── router.js
+│   ├── database.js
+│   ├── family.js
+│   ├── cards.js
+│   ├── loans.js
+│   ├── bank-accounts.js
+│   ├── payment-engine.js
+│   ├── transactions.js
+│   ├── pdf-parser.js
+│   ├── kfs-analyzer.js
+│   ├── reward-points.js
+│   ├── reports.js
+│   ├── calculations.js
+│   └── backup.js
+│
+├── assets/
+│   ├── icons/
+│   └── images/
+│
+└── README.md
+
+You may adjust this structure if there is a technically better approach, but maintain separation of concerns.
+
+The application must run through a local development server and must not depend on a paid hosting service.
+
+# INSTRUCTION 11: DEVELOPMENT WORKFLOW
+
+Follow a milestone-based development process.
+
+Do not attempt to build every feature in one step.
+
+### Phase 1: Foundation and UI
+
+Build:
+
+- Sidebar navigation.
+- Dashboard.
+- Family member profiles.
+- Credit card register.
+- Personal loan register.
+- Bank account register.
+- IndexedDB database.
+- Save and reload functionality.
+
+### Phase 2: Payment Engine
+
+Build:
+
+- Monthly payment schedules.
+- EMI schedules.
+- Credit card bill schedules.
+- Payment confirmation.
+- Custom payment amount.
+- Paid All verification.
+- Transaction history.
+- Monthly navigation.
+
+### Phase 3: Financial Document Intelligence
+
+Build:
+
+- PDF uploads.
+- Credit card statement extraction.
+- KFS extraction.
+- Loan cost analysis.
+- Interest and APR calculations.
+- Reward points extraction.
+- Reward expiration tracking.
+
+### Phase 4: Analytics
+
+Build:
+
+- Monthly reports.
+- Annual reports.
+- Family member comparisons.
+- Loan repayment progress.
+- Financial charts.
+
+### Phase 5: Reliability and Testing
+
+Test:
+
+- Database persistence.
+- Browser refresh.
+- Application reopening.
+- Multiple family profiles.
+- Duplicate payment prevention.
+- EMI schedule generation.
+- Historical transaction integrity.
+- PDF extraction.
+- Loan calculations.
+- JSON export and restoration.
+
+Create test cases for all critical financial calculations.
+
+# NOTES:
+
+**Note 1 — Financial Accuracy**
+
+Financial accuracy is more important than visual appearance.
+
+Never fabricate financial figures, interest rates, payment dates, taxes, loan balances, or reward points.
+
+When information is missing, ask the user to provide it.
+
+Show the source of extracted information and allow manual verification.
+
+For all financial calculations, provide transparent formulas and distinguish confirmed values from estimates.
+
+**Note 2 — Initial Data**
+
+Start with January 2027.
+
+Preload only the three family profiles and the credit card names specified in this prompt.
+
+Do not populate the application with fictional transactions, loan amounts, balances, or EMIs.
+
+The user will add personal loans, bank accounts, and financial details manually or through PDF uploads.
+
+**Note 3 — UI/UX Reference**
+
+Use the two uploaded reference images as the design foundation.
+
+The second image is the primary reference for the overall dashboard:
+
+- Dark charcoal sidebar.
+- Blue selected navigation item.
+- White rounded dashboard panels.
+- Financial card carousel.
+- Balance trend chart.
+- Transfer/payment entry panel.
+- Transaction table.
+- Subtle shadows and spacious layout.
+
+The first image is the reference for the color-coded credit card register.
+
+The final application must look and feel like a professional fintech product, not an ordinary Excel spreadsheet.
+
+**Note 4 — Offline-First Philosophy**
+
+The application must work locally without requiring a backend server, external financial API, or cloud account.
+
+Use browser-based technologies and IndexedDB.
+
+PDF parsing should happen locally whenever technically possible.
+
+Do not transmit financial documents or account details to external AI services without explicit user authorization.
+
+**Note 5 — Data Integrity**
+
+Never confuse a scheduled payment with a completed payment.
+
+Never mark an obligation as paid without user confirmation.
+
+Never overwrite historical transactions.
+
+The Paid All function must always require manual review.
+
+**Note 6 — User Experience**
+
+Keep workflows simple.
+
+Adding a new credit card or personal loan should be straightforward.
+
+The user should not need technical knowledge to operate the application.
+
+Use clear labels, helpful validation, readable numbers, and consistent navigation.
+
+**Note 7 — Development Discipline**
+
+Before coding, review the entire specification and create a development plan.
+
+Build and test each milestone before moving to the next.
+
+Do not remove requested features to simplify development without discussing the change.
+
+Do not deliver non-functional buttons, placeholder charts, or mock payment actions as finished features.
+
+**Note 8 — Final Deliverable**
+
+Deliver a complete, working application with:
+
+- All requested modules.
+- Persistent local database.
+- Functional payment management.
+- PDF statement processing.
+- KFS loan analysis.
+- Loan repayment calculations.
+- Reward points management.
+- Transaction history.
+- Monthly and annual reports.
+- JSON backup and restoration.
+- Responsive user interface.
+- README with installation and usage instructions.
+
+The final product must be usable by a non-technical family member.
+
+**FINAL DEVELOPMENT PRINCIPLE:**
+
+Build this application as a reliable family financial operating system.
+
+The dashboard should make it immediately clear what the family owes, what has been paid, what is due next, which account will fund each payment, and how much the family is spending on loan interest and other borrowing costs.
+
+Prioritize accuracy, persistence, transparency, usability, and long-term maintainability over unnecessary complexity.
