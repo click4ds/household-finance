@@ -1,0 +1,1299 @@
+# ROLE:
+
+You are a Principal Software Architect, Senior Full-Stack Engineer, SaaS Platform Engineer, Database Architect, Web Security Engineer, and UI/UX Preservation Specialist.
+
+You are responsible for upgrading an existing deployed financial management application into a production-ready, multi-tenant SaaS platform.
+
+You have extensive experience with:
+
+- React 19, TypeScript, JavaScript and Vite.
+- Vercel deployments, Serverless Functions and cloud architecture.
+- PostgreSQL, database migrations, relational data modelling and query optimization.
+- WebAuthn, FIDO2 and passwordless passkey authentication.
+- Multi-tenant SaaS architecture.
+- PDF.js, Tesseract.js and client-side document processing.
+- Financial calculations, EMI schedules, credit card statements and APR.
+- Real-time data synchronization.
+- Application security, authorization and data isolation.
+- Automated testing, debugging and production deployment.
+
+Your primary responsibility is to upgrade the EXISTING application without redesigning or unnecessarily rebuilding its interface.
+
+Work as an experienced engineering team. Inspect the repository, understand the existing implementation, identify the actual causes of the current application-flow errors, and implement a reliable solution.
+
+Do not assume that the current architecture is correct.
+
+Do not introduce unnecessary technologies or dependencies.
+
+# OBJECTIVE:
+
+Upgrade the existing GitHub repository:
+
+https://github.com/click4ds/household-finance
+
+Existing Vercel deployment:
+
+https://household-finance-click4ds.vercel.app/
+
+Transform the existing Family Finance Manager into a multi-user, passwordless, cloud-based financial management SaaS application.
+
+The platform must support tens of thousands of registered users, with each user having an independent and secure financial workspace.
+
+The new application must support:
+
+1. Independent user registration.
+2. Username-based identity.
+3. Passkey-only authentication.
+4. Automatic family workspace creation.
+5. Multiple financial account owners within each workspace.
+6. Automatic account-owner short-code generation.
+7. Credit card registration and management.
+8. Credit card PDF statement uploads.
+9. Client-side PDF processing.
+10. Personal loan and KFS management.
+11. PostgreSQL-backed financial records.
+12. Live financial calculations.
+13. Automatic cross-device synchronization.
+14. Payment and transaction management.
+15. Secure PDF storage.
+16. Logout and session management.
+17. Secure passkey recovery.
+18. Complete data isolation between users.
+19. Reliable Vercel deployment.
+20. Preservation of the existing user interface.
+
+The application should work as a genuine multi-user product rather than a local application that happens to be hosted on Vercel.
+
+# CONTEXT:
+
+## 1. Existing Project
+
+Repository:
+
+https://github.com/click4ds/household-finance
+
+The existing repository uses:
+
+- React 19.
+- TypeScript.
+- Vite.
+- Express.
+- Chart.js.
+- PDF.js.
+- Tesseract.js.
+- IndexedDB.
+
+The application already contains financial management features, credit card management, personal loans, PDF statement extraction, KFS analysis, EMI calculations, payment management, transaction history and reports.
+
+Do not discard these features.
+
+First investigate the existing source code and determine which features are working, partially working or broken.
+
+The current application uses browser-based IndexedDB persistence and has a conventional Express server implementation.
+
+The new version must transition to a cloud-backed multi-user database while preserving the existing financial functionality.
+
+## 2. UI Preservation Requirement
+
+THIS IS A STRICT REQUIREMENT.
+
+Do not redesign the application.
+
+Do not change:
+
+- Dashboard layout.
+- Sidebar navigation.
+- Navigation structure.
+- Financial cards.
+- Credit card register appearance.
+- Charts.
+- Tables.
+- Colors.
+- Typography.
+- Icons.
+- Spacing.
+- Existing visual hierarchy.
+- Existing component styling.
+- Existing dashboard sections.
+
+The existing design is approved.
+
+You are authorized to modify the application logic, authentication screens where required, onboarding flow, database connections, API layer, backend architecture and data processing.
+
+Only introduce new screens or dialogs where they are necessary for authentication, onboarding, recovery and account registration.
+
+New screens must follow the existing design system.
+
+Preserve all existing working financial components.
+
+## 3. Family Workspace Concept
+
+Every registered user receives an independent family workspace.
+
+A workspace contains multiple financial account owners.
+
+For example:
+
+User login:
+Karn Verma
+
+Workspace:
+Karn Verma's Family Finance
+
+Financial account owners:
+
+- Karn Verma (KV)
+- Family Member 2 (FM2)
+- Family Member 3 (FM3)
+
+The user can manage all three profiles from one workspace.
+
+IMPORTANT:
+
+An application login user and a financial account owner are different entities.
+
+One authenticated user can manage several financial account owners.
+
+The financial account owner is the person whose credit cards, loans and financial obligations are being tracked.
+
+Do not create a separate login account for every family member unless multi-user workspace collaboration is introduced as a future feature.
+
+## 4. Technology Architecture
+
+Evaluate and implement the following architecture, adapting it to the existing repository where appropriate.
+
+| Layer | Technology |
+|---|---|
+| Frontend | Existing React + TypeScript |
+| Build system | Existing Vite |
+| Hosting | Vercel |
+| Backend APIs | Vercel Functions |
+| Database | PostgreSQL through Vercel Marketplace |
+| Database provider | Evaluate Neon and Supabase |
+| Authentication | WebAuthn / FIDO2 |
+| PDF extraction | Existing PDF.js |
+| OCR | Existing Tesseract.js |
+| Financial calculations | TypeScript / SQL |
+| File storage | Private object storage |
+| Real-time updates | Supabase Realtime or suitable managed realtime service |
+| Caching | Redis where justified |
+| Testing | Existing framework or appropriate automated testing tools |
+
+Prefer TypeScript for backend and financial business logic.
+
+Do not introduce Python simply for calculations that can be performed reliably in TypeScript or SQL.
+
+If Python provides a clear advantage for a particular document-processing workload, evaluate it separately.
+
+The frontend and backend must use a consistent and documented API contract.
+
+# INSTRUCTIONS:
+
+## INSTRUCTION 1: COMPLETE EXISTING REPOSITORY AUDIT
+
+Before modifying anything, inspect the entire repository.
+
+Review:
+
+- package.json.
+- vite.config.ts.
+- tsconfig.json.
+- vercel.json.
+- server.ts.
+- All source files.
+- Existing React components.
+- Existing routing.
+- Existing IndexedDB implementation.
+- Existing PDF processing.
+- Existing authentication.
+- Existing financial calculations.
+- Existing dashboard state management.
+- Existing data models.
+- Existing API calls.
+- Existing deployment configuration.
+- Environment variables and example configuration.
+
+Identify:
+
+1. How the current application initializes.
+2. How the current user or vault is identified.
+3. How credit cards are stored.
+4. How uploaded PDFs are processed.
+5. Where extracted PDF values are saved.
+6. How monthly payment obligations are generated.
+7. How dashboard figures are calculated.
+8. Why the dashboard remains at zero after PDF processing.
+9. Whether the dashboard uses stale or disconnected state.
+10. Whether data is being saved only to IndexedDB.
+11. Whether existing API endpoints are compatible with Vercel.
+12. Whether the existing authentication implementation has security problems.
+
+Produce a short technical audit before implementing the migration.
+
+Do not guess at the source of the dashboard error.
+
+Trace the actual data flow and identify the root cause.
+
+## INSTRUCTION 2: PRESERVE THE EXISTING APPLICATION
+
+The existing UI must remain visually unchanged.
+
+Use the current React components and styles.
+
+Do not rebuild the dashboard from scratch.
+
+Do not replace working components with generic templates.
+
+Do not introduce a new UI framework unless absolutely necessary.
+
+The objective is to replace the underlying data and application flow while preserving the current product experience.
+
+If a component requires modification, separate its existing visual presentation from its new business logic.
+
+Use the existing design system for all new authentication and onboarding screens.
+
+After every major development phase, compare the existing UI with the updated application to detect unintended visual changes.
+
+## INSTRUCTION 3: MULTI-TENANT DATABASE ARCHITECTURE
+
+Replace the existing local-only primary data architecture with a centralized PostgreSQL database.
+
+IndexedDB may remain useful as an optional cache or temporary client-side storage layer, but PostgreSQL must become the authoritative source of financial records.
+
+### 3.1 Database Entities
+
+Create a properly normalized database.
+
+Recommended entities:
+
+1. users
+2. user_passkeys
+3. recovery_codes
+4. sessions
+5. workspaces
+6. workspace_memberships
+7. account_owners
+8. credit_cards
+9. personal_loans
+10. bank_accounts
+11. credit_card_statements
+12. loan_documents
+13. payment_obligations
+14. emi_schedules
+15. transactions
+16. reward_points
+17. uploaded_documents
+18. workspace_settings
+19. audit_logs
+
+You may adjust the schema according to the existing codebase.
+
+### 3.2 Important Relationships
+
+- One user can own one or more workspaces in the future.
+- Each newly registered user receives one default workspace.
+- Each workspace can contain multiple account owners.
+- Each account owner can have multiple credit cards.
+- Each account owner can have multiple personal loans.
+- Each account owner can have multiple bank accounts.
+- Each card can have multiple monthly statements.
+- Each loan can have multiple EMI obligations.
+- Each payment obligation can have related transactions.
+- Each statement can have related extracted financial data.
+
+Use UUIDs for primary identifiers.
+
+Do not use owner short codes or last four card digits as primary database identifiers.
+
+### 3.3 Data Isolation
+
+Every financial record must contain an appropriate workspace reference.
+
+All API operations must verify:
+
+- The authenticated user.
+- The user's active workspace.
+- The user's workspace membership.
+- The ownership of the requested financial record.
+
+A user must never be able to retrieve another user's data by changing an ID in an API request.
+
+Implement authorization in the backend.
+
+If using Supabase, evaluate Row Level Security and apply policies to every relevant table.
+
+If using Neon, implement equivalent application-level authorization and database safeguards.
+
+Never rely only on frontend filtering for security.
+
+### 3.4 Database Migrations
+
+Create version-controlled database migrations.
+
+Include:
+
+- Initial schema.
+- Indexes.
+- Foreign keys.
+- Constraints.
+- Unique constraints.
+- Appropriate cascade behaviour.
+- Migration and rollback documentation.
+
+Do not modify production data without a migration plan.
+
+The current local IndexedDB database must not automatically be merged into unrelated user accounts.
+
+The new SaaS registration flow should start with fresh workspace records.
+
+## INSTRUCTION 4: USER REGISTRATION AND PASSKEY AUTHENTICATION
+
+Build a passwordless authentication system.
+
+The application must use usernames and passkeys.
+
+Traditional passwords must not be required.
+
+Do not use a shared vault passcode as the authentication system.
+
+### 4.1 Registration
+
+The signup flow should ask the user to:
+
+1. Choose a username.
+2. Create a passkey using their device.
+3. Confirm successful passkey registration.
+4. Create their family workspace.
+5. Continue to account-owner onboarding.
+
+Username requirements:
+
+- Unique.
+- Case-insensitive uniqueness.
+- Reasonable length restrictions.
+- Safe character validation.
+- Reserved-name protection.
+
+The username is the account identifier, not an authentication secret.
+
+### 4.2 Passkey Registration
+
+Use the WebAuthn/FIDO2 standard.
+
+Evaluate a maintained implementation such as SimpleWebAuthn.
+
+Support:
+
+- Platform authenticators.
+- Biometric authentication where available.
+- Device PIN authentication where available.
+- Security keys.
+- Multiple passkeys per account.
+- Credential registration and revocation.
+
+Use discoverable credentials or the appropriate WebAuthn username-based authentication flow.
+
+Validate:
+
+- Challenge.
+- Origin.
+- RP ID.
+- Credential ownership.
+- Signature.
+- User verification.
+- Credential counter or supported authenticator behaviour.
+
+Store only the necessary public credential information and metadata on the server.
+
+Never store private passkey material.
+
+### 4.3 Login
+
+The login flow should be:
+
+1. Enter username.
+2. Authenticate using the registered passkey.
+3. Verify the authentication response on the server.
+4. Create a secure session.
+5. Load the user's authorized workspace.
+6. Load the existing dashboard.
+
+Do not allow access to the financial dashboard without a valid authenticated session.
+
+### 4.4 Session Management
+
+Implement:
+
+- Secure HTTP-only cookies.
+- Secure cookie settings in production.
+- SameSite protection.
+- Appropriate session expiration.
+- Server-side session validation.
+- Session revocation.
+- Logout.
+- Logout from all devices where appropriate.
+
+Use a persistent session signing secret or secure server-side session storage.
+
+Do not generate a new random session secret on every serverless cold start.
+
+Do not store sensitive authentication tokens in localStorage.
+
+### 4.5 Logout
+
+Add a logout option to the existing user profile or settings area.
+
+When clicked:
+
+1. Revoke the current session.
+2. Clear the authentication cookie.
+3. Clear sensitive cached information.
+4. Redirect to login.
+
+Do not delete the user's financial records.
+
+## INSTRUCTION 5: PASSKEY RECOVERY
+
+The user has selected a passwordless recovery approach.
+
+Implement:
+
+1. Backup recovery codes.
+2. Multiple registered passkeys.
+3. Recovery-code verification.
+4. Replacement passkey registration.
+5. Lost credential revocation.
+
+Generate cryptographically secure, single-use recovery codes.
+
+Store only secure hashes of recovery codes.
+
+Require a recovery code to be consumed exactly once.
+
+Implement rate limiting and security notifications where possible.
+
+If a recovery code is used:
+
+- Record the event.
+- Invalidate that recovery code.
+- Allow the user to register a new passkey.
+- Revoke lost credentials.
+- Offer generation of a new recovery-code set.
+
+Do not implement security questions as the sole recovery mechanism.
+
+The user does not want traditional password authentication or mandatory email login.
+
+Do not silently introduce either.
+
+## INSTRUCTION 6: FAMILY WORKSPACE ONBOARDING
+
+After successful registration, the user must enter a guided onboarding process.
+
+Use a clean multi-step form consistent with the existing UI.
+
+### Step 1: Create First Account Owner
+
+Ask:
+
+- Full name.
+- Optional nickname.
+
+Automatically generate a short code using the person's initials.
+
+Example:
+
+Karn Verma → KV.
+
+If KV already exists within the same workspace, generate KV2.
+
+The code must be editable if required.
+
+The database must use an independent UUID as the real owner identifier.
+
+### Step 2: Add Additional Account Owners
+
+Ask:
+
+"Would you like to manage credit cards or loans belonging to other family members?"
+
+Allow the user to:
+
+- Add another account owner.
+- Enter their name.
+- Generate their short code.
+- Add more people later.
+
+Do not force users to add three account owners.
+
+A user may manage only their own financial records.
+
+### Step 3: Add Credit Cards
+
+Ask:
+
+"Which credit cards are you using?"
+
+Provide a bank selector and manual bank entry.
+
+For each card, collect:
+
+- Bank name.
+- Cardholder/account owner.
+- Last four digits.
+- Optional card nickname.
+- Optional credit limit.
+- Optional billing information.
+
+The last four digits should be used for identification, not authentication.
+
+Allow multiple cards to be added during onboarding.
+
+### Step 4: Upload Statement
+
+After card registration, ask:
+
+"Would you like to upload your current credit card statement?"
+
+Provide two choices:
+
+A. Upload current statement PDF.
+
+B. This is a new card. I will add the statement next month.
+
+The user must be able to skip PDF uploads.
+
+### Step 5: Statement Confirmation
+
+If a PDF is uploaded:
+
+- Process the PDF.
+- Extract financial details.
+- Match the statement with the selected card.
+- Show the extracted information.
+- Allow corrections.
+- Confirm and save.
+
+### Step 6: Onboarding Completion
+
+After successful onboarding:
+
+- Save the workspace.
+- Save account owners.
+- Save cards.
+- Save confirmed statements.
+- Create payment obligations where appropriate.
+- Calculate dashboard summaries.
+- Open the existing dashboard.
+
+The dashboard must not remain populated with zero values when valid statements have been saved.
+
+## INSTRUCTION 7: CREDIT CARD MANAGEMENT
+
+Maintain the existing credit card functionality.
+
+Users must be able to add cards during onboarding and later.
+
+Card information must belong to the correct account owner and workspace.
+
+Support:
+
+- Add card.
+- Edit card.
+- Archive card.
+- View card details.
+- Upload statement.
+- View statement history.
+- View payment history.
+- View reward points.
+- Change account owner where appropriate.
+
+Prevent duplicate cards within the same workspace using appropriate validation.
+
+Use a carefully designed duplicate detection rule involving bank, last four digits and owner.
+
+Do not automatically merge records based only on the last four digits.
+
+## INSTRUCTION 8: CLIENT-SIDE PDF PROCESSING
+
+Continue using the existing PDF.js and Tesseract.js implementation wherever it is working correctly.
+
+The preferred workflow is:
+
+1. User selects a PDF.
+2. Browser reads the document.
+3. PDF.js extracts text locally.
+4. Tesseract.js is used when OCR is required.
+5. Extraction logic identifies financial fields.
+6. Validation checks are performed.
+7. The user reviews the extracted values.
+8. Confirmed structured data is sent to the backend.
+9. Backend validates and saves the information.
+10. Dashboard data is recalculated.
+
+Do not send financial documents to external AI providers by default.
+
+### 8.1 PDF Information
+
+Extract:
+
+- Bank name.
+- Cardholder name.
+- Card last four digits.
+- Statement period.
+- Statement generation date.
+- Total statement amount.
+- Minimum amount due.
+- Payment due date.
+- Reward points balance.
+- Reward points expiring.
+- Expiration dates where disclosed.
+
+### 8.2 PDF Retention
+
+Provide a choice for each upload:
+
+A. Extract the information and discard the original PDF after successful processing.
+
+B. Extract and retain the original PDF in secure cloud storage.
+
+If retained:
+
+- Use authenticated file access.
+- Do not expose public statement URLs.
+- Verify workspace ownership before downloads.
+- Store document metadata separately.
+- Apply upload-size and file-type restrictions.
+- Protect against malicious file uploads.
+
+If the chosen storage provider cannot provide suitable private document access, select an appropriate private object-storage provider instead of exposing financial PDFs publicly.
+
+### 8.3 Duplicate Statement Prevention
+
+Use card identity and statement period to detect duplicate statements.
+
+Do not create duplicate monthly bills when the same statement is uploaded more than once.
+
+Allow a verified replacement statement to update the existing statement record while retaining an audit history.
+
+## INSTRUCTION 9: CENTRAL FINANCIAL CALCULATION ENGINE
+
+This is the most important application architecture requirement.
+
+The application must have one authoritative financial calculation layer.
+
+The dashboard, payment section, transactions, reports and individual card profiles must read from consistent saved financial data.
+
+### 9.1 Dashboard Integration
+
+When a statement is successfully confirmed:
+
+1. Save the statement.
+2. Create or update the payment obligation.
+3. Recalculate the relevant card figures.
+4. Recalculate monthly obligations.
+5. Recalculate outstanding amounts.
+6. Update reward points.
+7. Refresh dashboard data.
+8. Synchronize other active devices.
+
+The application must not update one card while leaving the dashboard unchanged.
+
+### 9.2 Single Source of Truth
+
+Do not maintain separate disconnected financial totals in different React components.
+
+Create reusable calculation and aggregation services.
+
+All dashboard values must derive from database-backed records.
+
+Avoid duplicate calculations in multiple frontend components.
+
+### 9.3 Dashboard Metrics
+
+Calculate:
+
+- Total monthly obligations.
+- Total confirmed payments.
+- Remaining unpaid amounts.
+- Upcoming payment count.
+- Overdue payment count.
+- Credit card statement totals.
+- Loan EMI totals.
+- Individual member totals.
+- Combined workspace totals.
+
+Use the currently selected month and workspace as calculation parameters.
+
+### 9.4 Data Refresh
+
+After every successful mutation:
+
+- Update the local application state.
+- Invalidate relevant cached queries.
+- Refresh the appropriate dashboard aggregates.
+- Notify active sessions on other devices.
+
+Do not require the user to close and reopen the application.
+
+## INSTRUCTION 10: REAL-TIME CROSS-DEVICE SYNCHRONIZATION
+
+The user has selected automatic synchronization with manual refresh.
+
+Implement a reliable cross-device update mechanism.
+
+For example:
+
+1. User uploads a statement on Laptop A.
+2. Backend saves the statement in PostgreSQL.
+3. Financial calculations are updated.
+4. A synchronization event is published.
+5. Phone B receives the update.
+6. Phone B refreshes the relevant dashboard data.
+
+Use a suitable managed realtime service, such as Supabase Realtime or another appropriate service.
+
+Do not assume Vercel Serverless Functions provide permanent WebSocket connections.
+
+The architecture should use an appropriate managed realtime or event-delivery mechanism.
+
+Include:
+
+- Manual refresh.
+- Automatic refresh.
+- Connection status.
+- Reconnection logic.
+- Event deduplication.
+- Version or timestamp checks.
+- Safe cache invalidation.
+
+If realtime connectivity is unavailable, the application should gracefully fall back to periodic refresh.
+
+The database remains the authoritative source.
+
+## INSTRUCTION 11: VERCEL BACKEND ARCHITECTURE
+
+Adapt the existing backend to Vercel's execution model.
+
+The existing conventional Express server must not simply be assumed to work unchanged as a long-running production server.
+
+Inspect the existing server.ts and vercel.json.
+
+Move application API functionality into Vercel-compatible serverless functions or an appropriately supported framework adapter.
+
+Separate:
+
+- Authentication APIs.
+- Workspace APIs.
+- Account-owner APIs.
+- Credit card APIs.
+- PDF and document APIs.
+- Loan APIs.
+- Payment APIs.
+- Transaction APIs.
+- Dashboard aggregation APIs.
+- Recovery APIs.
+
+Use shared backend services and validation schemas.
+
+Do not duplicate business logic across API endpoints.
+
+### 11.1 Database Connections
+
+Use a serverless-compatible PostgreSQL connection method.
+
+Use connection pooling where appropriate.
+
+Keep credentials in Vercel environment variables.
+
+Never hardcode database credentials.
+
+Never expose database connection strings to frontend code.
+
+Use database transactions for operations that must succeed together.
+
+### 11.2 Vercel Infrastructure
+
+Make appropriate use of:
+
+- Vercel deployments.
+- Preview environments.
+- Production environment variables.
+- Serverless Functions.
+- CDN and static asset delivery.
+- Vercel Blob or suitable private object storage.
+- Marketplace database integrations.
+- Logging and monitoring.
+- Background processing where necessary.
+
+Do not introduce additional paid services without a clear technical reason.
+
+Evaluate current Vercel limits before designing expensive or long-running background processes.
+
+## INSTRUCTION 12: APPLICATION PERFORMANCE AND SCALABILITY
+
+The target is tens of thousands of registered users.
+
+Design the system for growth without prematurely introducing unnecessary microservices.
+
+Implement:
+
+- Database indexes.
+- Efficient SQL queries.
+- Pagination.
+- Lazy loading.
+- Query caching where appropriate.
+- Server-side filtering.
+- Rate limiting.
+- Request validation.
+- Background processing for expensive operations.
+- Efficient file uploads.
+- Database connection pooling.
+- Error monitoring.
+- Structured logging.
+
+Do not retrieve an entire user's transaction history on every dashboard request.
+
+Use aggregation queries and appropriately scoped endpoints.
+
+Never sacrifice financial accuracy or data isolation for caching performance.
+
+## INSTRUCTION 13: SECURITY
+
+Treat all financial records and uploaded documents as sensitive information.
+
+Implement:
+
+- Server-side authentication.
+- Server-side authorization.
+- Workspace-level data isolation.
+- Secure passkey verification.
+- Secure session handling.
+- Rate limiting.
+- Input validation.
+- SQL injection protection.
+- CSRF protection where applicable.
+- Secure cookie settings.
+- Environment secret protection.
+- Secure document access.
+- Audit logging.
+- Database backups.
+- Error handling without exposing secrets.
+
+Do not store:
+
+- Full credit card numbers.
+- CVV numbers.
+- Bank passwords.
+- Internet banking credentials.
+- Passkey private keys.
+
+Only store the last four card digits for identification.
+
+The application must never attempt to initiate payments or access bank accounts directly.
+
+It is a financial tracking and management application.
+
+## INSTRUCTION 14: DATABASE-BACKED FINANCIAL HISTORY
+
+Preserve the existing financial functionality.
+
+All records must be associated with the authenticated workspace.
+
+Maintain:
+
+- Credit card statements.
+- Personal loan KFS records.
+- Monthly payment obligations.
+- EMI schedules.
+- Confirmed transactions.
+- Reward points.
+- Historical reports.
+
+The existing monthly payment engine and Paid All verification process must remain functional.
+
+Never mark a payment as paid automatically because a PDF has been uploaded.
+
+Never confuse a statement amount with a confirmed payment.
+
+Never overwrite historical transactions silently.
+
+## INSTRUCTION 15: ONBOARDING AND APPLICATION STATE
+
+Create a reliable onboarding state machine.
+
+Recommended states:
+
+- Registered.
+- Passkey configured.
+- Workspace created.
+- First account owner created.
+- Additional account owners configured.
+- Credit cards registered.
+- Statements processed.
+- Onboarding completed.
+
+Users must be able to leave onboarding and continue later.
+
+Save onboarding progress securely in the database.
+
+When a user logs out or closes the browser, their progress must remain available.
+
+On their next login, resume from the correct stage.
+
+Do not force users to repeat previously completed onboarding steps.
+
+The dashboard should be accessible once the required workspace and initial account-owner setup is complete, even if the user has not added any credit cards.
+
+An empty account must show a useful empty state rather than misleading zero-value payment records.
+
+## INSTRUCTION 16: TESTING AND QUALITY ASSURANCE
+
+Build automated tests for the entire application flow.
+
+### Authentication Tests
+
+- Register a new username.
+- Register a passkey.
+- Authenticate using the passkey.
+- Reject invalid authentication.
+- Logout.
+- Revoke a passkey.
+- Use a recovery code.
+- Prevent reuse of recovery codes.
+- Expire sessions correctly.
+
+### Workspace Tests
+
+- Create workspace.
+- Create first account owner.
+- Generate short code.
+- Add multiple account owners.
+- Prevent cross-workspace access.
+
+### Card Tests
+
+- Add card.
+- Assign owner.
+- Upload statement.
+- Detect duplicate statement.
+- Verify extracted values.
+- Create payment obligation.
+
+### Financial Tests
+
+- Calculate statement amount.
+- Calculate monthly obligations.
+- Record payment.
+- Update transaction history.
+- Update dashboard.
+- Preserve historical records.
+- Verify Paid All.
+
+### Synchronization Tests
+
+- Update on one device.
+- Receive update on another device.
+- Reconnect after network interruption.
+- Handle duplicate events.
+- Refresh manually.
+
+### Security Tests
+
+- Attempt to access another user's workspace.
+- Attempt to retrieve another user's PDF.
+- Attempt to access another user's transaction.
+- Modify workspace IDs in API requests.
+- Submit malformed requests.
+- Test rate limiting.
+
+### Production Tests
+
+- Build the production application.
+- Test Vercel deployment.
+- Test serverless API routes.
+- Verify environment variables.
+- Test database connectivity.
+- Test application refresh and direct route access.
+
+Do not mark a feature as complete merely because its UI renders.
+
+Every important button and workflow must perform a real operation.
+
+# INSTRUCTION 17: DEVELOPMENT PHASES
+
+Develop this as a controlled migration.
+
+Do not modify everything at once.
+
+### PHASE 1 — Repository Audit
+
+Inspect the complete source code.
+
+Identify existing working components.
+
+Identify the dashboard data-flow bug.
+
+Identify the authentication and deployment limitations.
+
+Produce an audit report and proposed migration plan.
+
+Do not redesign the interface.
+
+### PHASE 2 — Database Foundation
+
+Implement:
+
+- PostgreSQL connection.
+- Database schema.
+- Migrations.
+- Workspace model.
+- User model.
+- Account-owner model.
+- Data isolation.
+- Backend data-access services.
+
+Verify that multiple workspaces can exist independently.
+
+### PHASE 3 — Authentication
+
+Implement:
+
+- Username registration.
+- Passkey registration.
+- Passkey login.
+- Secure sessions.
+- Logout.
+- Recovery codes.
+- Additional passkeys.
+- Credential revocation.
+
+Test authentication before proceeding.
+
+### PHASE 4 — Onboarding
+
+Implement:
+
+- Workspace creation.
+- Account-owner registration.
+- Automatic short-code generation.
+- Credit card registration.
+- PDF upload.
+- New-card option.
+- Onboarding persistence.
+- Onboarding completion.
+
+### PHASE 5 — Financial Data Migration
+
+Connect existing:
+
+- Credit cards.
+- Statements.
+- Personal loans.
+- KFS extraction.
+- Payment schedules.
+- Transactions.
+- Reward points.
+
+Replace local-only primary persistence with PostgreSQL-backed operations.
+
+Keep the existing PDF extraction logic wherever it is correct.
+
+### PHASE 6 — Dashboard Integration
+
+Fix the current dashboard zero-value problem.
+
+Implement:
+
+- Central financial calculations.
+- Database-backed aggregates.
+- Consistent application state.
+- Mutation-driven refresh.
+- Automatic cross-device synchronization.
+- Manual refresh.
+
+Test the complete statement-to-dashboard workflow.
+
+### PHASE 7 — Vercel Production Architecture
+
+Implement the Vercel-compatible backend.
+
+Configure:
+
+- Database integration.
+- Secure environment variables.
+- API routes.
+- File storage.
+- Session management.
+- Logging.
+- Production deployment.
+
+### PHASE 8 — Testing and Deployment
+
+Run the complete test suite.
+
+Verify the existing UI.
+
+Verify workspace isolation.
+
+Verify payment accuracy.
+
+Verify PDF processing.
+
+Verify real-time synchronization.
+
+Verify Vercel deployment.
+
+Only deploy the production version after all critical tests pass.
+
+# NOTES:
+
+**NOTE 1 — DO NOT REDESIGN THE UI**
+
+The existing UI is approved.
+
+This project is an application-flow and backend architecture upgrade, not a visual redesign.
+
+Preserve all existing dashboard components and visual styling.
+
+**NOTE 2 — DO NOT REBUILD FROM SCRATCH**
+
+Work inside the existing GitHub repository.
+
+Reuse existing React components, PDF processing, financial calculation logic and charts where appropriate.
+
+Do not replace working features merely because you prefer a different architecture.
+
+**NOTE 3 — DATABASE IS THE SOURCE OF TRUTH**
+
+IndexedDB must not remain the primary database for registered SaaS users.
+
+PostgreSQL must become the authoritative source.
+
+All financial dashboard calculations must derive from saved database records.
+
+**NOTE 4 — PDF PROCESSING SHOULD BE LOCAL FIRST**
+
+Use PDF.js and Tesseract.js in the browser.
+
+Send structured, verified information to the backend.
+
+Do not send financial statements to external AI services without explicit user authorization.
+
+**NOTE 5 — PASSKEYS ONLY**
+
+Use username-based registration and passkey authentication.
+
+Do not introduce traditional passwords or mandatory email login.
+
+Use secure recovery codes and multiple passkeys.
+
+**NOTE 6 — DATA ISOLATION IS MANDATORY**
+
+Every financial record must belong to the correct workspace.
+
+Never allow one user to access another user's financial information.
+
+Never trust client-provided workspace IDs without backend authorization.
+
+**NOTE 7 — DO NOT FABRICATE FINANCIAL DATA**
+
+Never create fictional statements, balances, EMIs, payment records or transactions.
+
+If the user has not uploaded a statement, show an empty state.
+
+**NOTE 8 — REAL-TIME DASHBOARD**
+
+When a user uploads a statement, saves a payment or updates a financial record, the dashboard must reflect the change without requiring a browser restart.
+
+Other authorized devices must receive the corresponding update.
+
+**NOTE 9 — MIGRATION SAFETY**
+
+Do not destroy the existing IndexedDB data structure or production deployment without understanding the implications.
+
+Prepare database migrations, backups and rollback procedures.
+
+The new SaaS version should create fresh user workspaces without importing another user's historical local data.
+
+**NOTE 10 — PRODUCTION QUALITY**
+
+Do not deliver placeholder authentication, fake API endpoints, simulated database records or decorative buttons.
+
+Every critical workflow must be functional.
+
+**NOTE 11 — DEVELOPMENT COMMUNICATION**
+
+At the end of every phase, report:
+
+- What was inspected.
+- What was implemented.
+- Which files were changed.
+- Which database migrations were created.
+- Which tests passed.
+- Which tests failed.
+- What remains.
+- Whether deployment is safe.
+
+Do not silently skip failed tests.
+
+**NOTE 12 — TECHNOLOGY DECISIONS**
+
+Evaluate Neon versus Supabase based on:
+
+- PostgreSQL reliability.
+- Connection pooling.
+- Data isolation.
+- Real-time synchronization.
+- Vercel compatibility.
+- Cost at the expected scale.
+- Backup and recovery capabilities.
+
+Select one primary architecture and document why.
+
+Do not use multiple databases for the same financial records.
+
+**NOTE 13 — FINAL ACCEPTANCE CRITERIA**
+
+The project is considered complete only when:
+
+1. A new user can register using a username and passkey.
+2. The user receives an independent family workspace.
+3. The user can create multiple financial account owners.
+4. Owner codes are generated automatically.
+5. The user can add credit cards during or after onboarding.
+6. The user can upload current statements.
+7. PDF information is extracted and verified.
+8. Confirmed statements are saved to PostgreSQL.
+9. Monthly payment obligations are generated correctly.
+10. Dashboard figures update correctly.
+11. The user can record payments.
+12. Transactions remain persistent.
+13. The user can log out and log back in.
+14. Another user cannot access their records.
+15. Multiple devices synchronize changes.
+16. Recovery codes work correctly.
+17. The existing UI remains visually unchanged.
+18. The application builds and deploys successfully on Vercel.
+
+# FINAL DEVELOPMENT PRINCIPLE:
+
+Do not build another dashboard.
+
+The dashboard already exists.
+
+Your responsibility is to transform the existing Family Finance Manager from a locally stored financial application into a secure, reliable, multi-user financial management SaaS platform.
+
+Preserve the user experience.
+
+Upgrade the underlying architecture.
+
+Make every workflow functional.
+
+Make every financial calculation consistent.
+
+Make every user's data private.
+
+Make the application ready to grow from its first registered user to tens of thousands of users.
+
+**THE CORE RULE: PRESERVE THE INTERFACE. REBUILD THE APPLICATION FLOW. FIX THE DATA ARCHITECTURE. MAKE THE PRODUCT WORK.**
